@@ -102,7 +102,7 @@ cd www && python3 -m http.server 8765      # abrir http://localhost:8765
 1. Testar.
 2. Aumentar a VERSAO no `sw.js`.
 3. Gerar o arquivo único para celular: `python3 ferramentas/gerar_html_unico.py` → `mare-pesca.html` (tudo embutido, abre por `file://`).
-4. Publicar: `git push` no GitHub; o GitHub Pages publica a pasta `www/` sozinho (`.github/workflows/pages.yml`).
+4. Publicar: `git push` para github.com/claubercutrimcc-bot/Mare-Pesca (branch `main`); o GitHub Pages publica a pasta `www/` sozinho (`.github/workflows/pages.yml`) em https://claubercutrimcc-bot.github.io/Mare-Pesca/
 5. Gerar o zip do projeto (`mare-pesca.zip`, sem `node_modules`) se precisar mandar o projeto.
 6. Versão publicada para ver no navegador: artifact "Maré & Pesca" (slug `880b6c7f-843a-4cea-ad71-743a0857c09a`). Na página publicada o vento/pressão e o GPS não funcionam (bloqueio do navegador da página); no app instalado funcionam.
 7. Android: `npx cap sync android` e `npx cap open android` (ver README).
