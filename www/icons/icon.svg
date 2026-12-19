@@ -1,8 +1,147 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#0b3a53"/>
-  <circle cx="356" cy="150" r="62" fill="#f6e7b8"/>
-  <path d="M120 250c40-62 128-74 188-24l52-38v124l-52-38c-60 50-148 38-188-24z" fill="#7fd0d3"/>
-  <circle cx="178" cy="242" r="10" fill="#0b3a53"/>
-  <path d="M60 372c33 0 33-24 66-24s33 24 66 24 33-24 66-24 33 24 66 24 33-24 66-24 33 24 66 24" fill="none" stroke="#1a8a8f" stroke-width="24" stroke-linecap="round"/>
-  <path d="M60 428c33 0 33-24 66-24s33 24 66 24 33-24 66-24 33 24 66 24 33-24 66-24 33 24 66 24" fill="none" stroke="#e6f2f3" stroke-width="20" stroke-linecap="round" opacity=".6"/>
+  <defs>
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a2f47"/>
+      <stop offset="0.38" stop-color="#1d5a78"/>
+      <stop offset="0.62" stop-color="#e98b4a"/>
+      <stop offset="0.68" stop-color="#f6c46c"/>
+    </linearGradient>
+    <radialGradient id="brilho" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff3c4" stop-opacity="0.95"/>
+      <stop offset="0.35" stop-color="#ffd27a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ff9e4f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f6f86"/>
+      <stop offset="0.35" stop-color="#0f4d66"/>
+      <stop offset="1" stop-color="#05273a"/>
+    </linearGradient>
+    <linearGradient id="corpo" x1="0" y1="-38" x2="0" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2c4a5c"/>
+      <stop offset="0.22" stop-color="#5f8496"/>
+      <stop offset="0.45" stop-color="#cfdde3"/>
+      <stop offset="0.62" stop-color="#f4f8f9"/>
+      <stop offset="1" stop-color="#e3ebee"/>
+    </linearGradient>
+    <linearGradient id="nadadeira" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d5b6b"/>
+      <stop offset="1" stop-color="#8fa9b4"/>
+    </linearGradient>
+    <linearGradient id="nadAmarela" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3cf86" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#b89a4a" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="rabo" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#58798a"/>
+      <stop offset="1" stop-color="#22394a"/>
+    </linearGradient>
+    <linearGradient id="reflexo" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="escamas" width="7" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 6 A3.5 3.5 0 0 1 7 6" fill="none" stroke="#24404f" stroke-width="0.9" opacity="0.35"/>
+      <path d="M-3.5 3 A3.5 3.5 0 0 1 3.5 3 M3.5 3 A3.5 3.5 0 0 1 10.5 3" fill="none" stroke="#24404f" stroke-width="0.9" opacity="0.35"/>
+    </pattern>
+    <clipPath id="clipCorpo">
+      <path id="formaCorpo" d="M38 -10 C86 -24 120 -37 170 -38 C220 -39 256 -32 282 -20 C298 -13 310 -9 320 -5 L327 1 C316 7 300 14 280 21 C250 31 220 34 180 34 C130 34 86 24 38 10 Z"/>
+    </clipPath>
+    <clipPath id="moldura"><rect width="512" height="512" rx="112"/></clipPath>
+    <filter id="sombra" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#021622" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#moldura)">
+    <!-- céu de fim de tarde -->
+    <rect width="512" height="512" fill="url(#ceu)"/>
+    <circle cx="352" cy="318" r="150" fill="url(#brilho)"/>
+    <circle cx="352" cy="312" r="44" fill="#fff0c2"/>
+
+    <!-- mar -->
+    <rect y="318" width="512" height="194" fill="url(#mar)"/>
+    <g fill="#ffd98c">
+      <rect x="300" y="326" width="104" height="5" rx="2.5" opacity="0.85"/>
+      <rect x="316" y="340" width="72" height="4" rx="2" opacity="0.7"/>
+      <rect x="326" y="354" width="52" height="4" rx="2" opacity="0.55"/>
+      <rect x="334" y="370" width="36" height="3" rx="1.5" opacity="0.4"/>
+      <rect x="340" y="388" width="24" height="3" rx="1.5" opacity="0.3"/>
+    </g>
+    <g fill="none" stroke="#7fc3d1" stroke-linecap="round" opacity="0.5">
+      <path d="M40 400 q20 -8 40 0 t40 0" stroke-width="4"/>
+      <path d="M380 430 q18 -7 36 0 t36 0" stroke-width="4"/>
+      <path d="M60 462 q22 -8 44 0 t44 0" stroke-width="4"/>
+      <path d="M300 476 q20 -8 40 0 t40 0" stroke-width="4"/>
+    </g>
+
+    <!-- anéis na água onde o peixe saiu -->
+    <g fill="none" stroke="#e9f6f8" stroke-linecap="round">
+      <ellipse cx="160" cy="352" rx="92" ry="15" stroke-width="4" opacity="0.35"/>
+      <ellipse cx="160" cy="352" rx="60" ry="10" stroke-width="5" opacity="0.6"/>
+    </g>
+
+    <!-- peixe (robalo) saltando -->
+    <g transform="translate(140 334) rotate(-46) scale(1.12)" filter="url(#sombra)">
+      <!-- rabo bifurcado -->
+      <path d="M40 -9 C26 -24 12 -44 -6 -62 C2 -38 8 -18 12 0 C8 18 2 38 -6 62 C12 44 26 24 40 9 Z" fill="url(#rabo)"/>
+      <g stroke="#1b2f3c" stroke-width="0.8" opacity="0.5" fill="none">
+        <path d="M36 -6 L2 -52 M36 -3 L6 -34 M36 3 L6 34 M36 6 L2 52"/>
+      </g>
+      <!-- nadadeira dorsal mole (perto do rabo) -->
+      <path d="M96 -30 C104 -56 132 -60 150 -36 Z" fill="url(#nadadeira)" opacity="0.92"/>
+      <!-- nadadeira dorsal de espinhos -->
+      <path d="M168 -37 L178 -80 L186 -72 L194 -82 L202 -70 L210 -74 L222 -34 Z" fill="url(#nadadeira)" opacity="0.9"/>
+      <g stroke="#2a4555" stroke-width="1" fill="none" opacity="0.7">
+        <path d="M172 -37 L178 -80 M184 -36 L186 -72 M193 -35 L194 -82 M202 -35 L202 -70 M211 -35 L210 -74"/>
+      </g>
+      <!-- anal e pélvica (amareladas, como no robalo) -->
+      <path d="M104 26 C112 50 134 54 144 32 Z" fill="url(#nadAmarela)" opacity="0.9"/>
+      <path d="M206 31 C210 52 224 54 232 30 Z" fill="url(#nadAmarela)" opacity="0.9"/>
+      <!-- corpo comprido e afilado -->
+      <use href="#formaCorpo" fill="url(#corpo)"/>
+      <g clip-path="url(#clipCorpo)">
+        <rect x="30" y="-60" width="310" height="110" fill="url(#escamas)" opacity="0.55"/>
+        <path d="M60 -2 C130 -8 210 -12 300 -6" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity="0.4"/>
+        <path d="M262 -60 L340 -60 L340 0 C316 -8 292 -12 262 -14 Z" fill="#20384a" opacity="0.22"/>
+      </g>
+      <!-- linha lateral preta, marca do robalo -->
+      <path d="M44 0 C112 -3 190 -8 272 -12" fill="none" stroke="#111d24" stroke-width="3" stroke-linecap="round"/>
+      <!-- guelra -->
+      <path d="M270 -26 C260 -10 260 10 274 22" fill="none" stroke="#3b5666" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M262 -24 C254 -8 254 8 264 20" fill="none" stroke="#9fb6c0" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+      <!-- peitoral -->
+      <path d="M262 4 C244 10 228 20 218 28 C240 26 256 18 268 10 Z" fill="url(#nadAmarela)" opacity="0.9"/>
+      <!-- boca: queixo de baixo saliente -->
+      <path d="M326 2 L300 7" stroke="#24363f" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- olho -->
+      <circle cx="294" cy="-11" r="7" fill="#e8c35c"/>
+      <circle cx="294" cy="-11" r="4.6" fill="#0c1418"/>
+      <circle cx="296" cy="-13.2" r="1.7" fill="#ffffff"/>
+      <!-- luz no dorso -->
+      <path d="M90 -25 C140 -36 200 -40 250 -34" fill="none" stroke="#c4d8e0" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+      <!-- água escorrendo do corpo -->
+      <g fill="#eaf7fa" opacity="0.8">
+        <path d="M60 18 C56 30 50 40 44 48 C52 40 60 32 66 22 Z"/>
+        <path d="M120 34 C118 46 112 58 106 66 C116 58 124 48 128 36 Z"/>
+      </g>
+    </g>
+
+    <!-- respingos e gotas -->
+    <g fill="#eaf7fa">
+      <path d="M118 352 C120 326 128 310 134 300 C134 318 132 336 136 352 Z" opacity="0.85"/>
+      <path d="M186 352 C190 330 200 316 210 306 C206 324 200 340 202 352 Z" opacity="0.85"/>
+      <path d="M150 352 C150 336 154 324 158 316 C160 330 160 342 164 352 Z" opacity="0.75"/>
+      <circle cx="122" cy="286" r="5"/>
+      <circle cx="104" cy="306" r="3.5"/>
+      <circle cx="214" cy="290" r="4.5"/>
+      <circle cx="232" cy="276" r="3"/>
+      <circle cx="140" cy="264" r="3.2"/>
+      <circle cx="196" cy="252" r="2.6"/>
+      <circle cx="96" cy="330" r="3"/>
+      <circle cx="228" cy="324" r="3.4"/>
+      <circle cx="170" cy="230" r="2.4"/>
+    </g>
+    <ellipse cx="160" cy="352" rx="58" ry="7" fill="url(#reflexo)"/>
+  </g>
 </svg>
