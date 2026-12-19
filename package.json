@@ -1,0 +1,11 @@
+{
+  "name": "mare-pesca",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Guia de pescaria offline (maré, lua, espécies, pontos, regras) — web/PWA e Android via Capacitor",
+  "scripts": {
+    "servir": "npx http-server www -p 8080 -c-1",
+    "android:sync": "npx cap sync android",
+    "android:abrir": "npx cap open android"
+  }
+}

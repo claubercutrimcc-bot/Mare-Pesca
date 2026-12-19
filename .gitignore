@@ -1,0 +1,8 @@
+node_modules/
+android/
+ios/
+__pycache__/
+*.pyc
+mare-pesca.zip
+mare-pesca.html
+.DS_Store

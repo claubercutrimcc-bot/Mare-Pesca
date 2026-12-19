@@ -1,0 +1,8 @@
+{
+  "appId": "br.com.marepesca.app",
+  "appName": "Maré & Pesca",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#0b3a53"
+  }
+}
