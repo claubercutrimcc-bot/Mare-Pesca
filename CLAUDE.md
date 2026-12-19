@@ -108,6 +108,7 @@ cd www && python3 -m http.server 8765      # abrir http://localhost:8765
 7. Android: `npx cap sync android` e `npx cap open android` (ver README).
 
 ## Como responder ao usuário
+- **Antes de publicar qualquer coisa (git push / GitHub Pages / artifact), mostrar a prévia e perguntar se pode publicar.** Só publicar depois do "pode".
 - Português, direto, sem jargão. Ele é analista de dados, mas não é programador de app.
 - Quando incluir um peixe, dizer o nome científico, de onde veio a confirmação e se ficou alguma dúvida de identificação.
 - Regras e defesos mudam: confirmar na fonte oficial antes de afirmar.
