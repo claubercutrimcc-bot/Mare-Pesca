@@ -27,7 +27,8 @@
     "Phractocephalus hemioliopterus e outros": "Phractocephalus hemioliopterus",
     "Diapterus/Eugerres spp.": "Diapterus rhombeus",
     "Menticirrhus spp.": "Menticirrhus americanus",
-    "Ariidae": "Genidens barbus",
+    // bagres: uritinga, bandeirado e cangatá (Norte/Nordeste), bagre-branco (Sul/Sudeste) e o bagre-do-mar mais fotografado
+    "Ariidae": "Sciades proops|Bagre bagre|Aspistor quadriscutis|Genidens barbus|Bagre marinus|Ariopsis felis",
     "Mugil spp.": "Mugil curema",
     "Lutjanus spp.": "Lutjanus analis",
     "Paralichthys spp.": "Paralichthys",
@@ -43,7 +44,7 @@
   // lista de nomes para tentar, em ordem: espécie escolhida → outras espécies citadas no card → gênero(s) → família
   function candidatos(s) {
     const lista = [], add = x => { x = x && x.trim(); if (x && !lista.includes(x)) lista.push(x); };
-    add(MAPA[s.cientifico]);
+    (MAPA[s.cientifico] || "").split("|").forEach(add);   // pode ter várias espécies, em ordem
     const txt = s.cientifico.replace(/[()]/g, " ");
     let genero = null;
     // "Gênero espécie", "T. espécie" (abreviado) e "/ espécie" (mesmo gênero)
@@ -62,6 +63,8 @@
 
   const CHAVE = "pesca-fotos-v8";   // v7 desistia cedo da espécie certa   // v5 guardou "sem foto" quando o iNaturalist só pediu calma
   const cache = P.ler(CHAVE, {}) || {};
+  const RUINS = "pesca-fotos-ruins";
+  const ruins = new Set(P.ler(RUINS, []) || []);   // endereços de imagem que não baixaram: não usar de novo
   const pendentes = {};
 
   // texto puro: DOMParser cria um documento inerte (não carrega imagens nem roda scripts)
@@ -165,7 +168,7 @@
     // passa pelas duas fontes antes de ir para o próximo
     for (const n of nomes) {
       for (const fonte of [iNaturalist, buscarWikimedia]) {
-        try { const r = await fonte(n); if (r) return Object.assign(r, { usado: n }); } catch (e) { falhou = true; }
+        try { const r = await fonte(n); if (r && !ruins.has(r.src)) return Object.assign(r, { usado: n }); } catch (e) { falhou = true; }
       }
       // erro temporário na espécie certa: não troca por outro peixe agora, tenta de novo depois
       if (falhou && n === nomes[0]) throw new Error("rede");
@@ -233,13 +236,23 @@
       }
       fig.hidden = false;
       const img = fig.querySelector("img");
-      img.onerror = () => fig.remove();
+      img.onerror = () => {
+        // a imagem não baixou: marca como ruim, esquece o resultado e procura a próxima foto da lista
+        ruins.add(r.src); P.gravar(RUINS, [...ruins].slice(-200));
+        delete cache[t]; P.gravar(CHAVE, cache);
+        fig.tentativas = (fig.tentativas || 0) + 1;
+        if (fig.tentativas > 4) { fig.remove(); return; }
+        img.removeAttribute("src"); fig.classList.remove("ok");
+        preencher(fig);
+      };
       img.onload = () => fig.classList.add("ok");
       img.src = r.src;
       const cap = fig.querySelector("figcaption"), a = document.createElement("a");
       a.href = r.pagina; a.target = "_blank"; a.rel = "noopener";
       const principal = t.split("|")[0];
-      const parecida = r.usado && r.usado !== principal ? (/\s/.test(r.usado) ? `Foto de espécie parecida (${r.usado})` : `Foto de outro peixe do grupo ${r.usado}`) : "";
+      const lista = Object.values(MAPA).find(v => v.split("|")[0] === principal);   // card com várias espécies certas
+      const certas = lista ? lista.split("|") : [principal];
+      const parecida = r.usado && !certas.includes(r.usado) ? (/\s/.test(r.usado) ? `Foto de espécie parecida (${r.usado})` : `Foto de outro peixe do grupo ${r.usado}`) : "";
       a.textContent = (parecida ? parecida + " · " : "") + "Foto: " + [r.autor, r.licenca].filter(Boolean).join(" · ") + (r.autor || r.licenca ? " · " : "") + (r.fonte || "Wikimedia Commons");
       cap.textContent = ""; cap.appendChild(a);
       // o link do crédito não deve abrir/fechar o card
