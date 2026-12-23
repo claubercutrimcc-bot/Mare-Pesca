@@ -217,11 +217,17 @@ h4.sub{margin:14px 0 2px;font-size:12px;text-transform:uppercase;letter-spacing:
 .item .num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sea);color:#fff;font-weight:800;display:grid;place-items:center;font-size:13px}
 
 /* Ilustrações */
-.sp .foto-peixe{margin:-4px -4px 8px;border-radius:12px;overflow:hidden;background:linear-gradient(90deg,#eef4f6,#f7fafb,#eef4f6);aspect-ratio:16/10}
+.sp .foto-peixe{position:relative;margin:-4px -4px 8px;border-radius:12px;overflow:hidden;background:linear-gradient(100deg,#e6eff2 30%,#f6fafb 50%,#e6eff2 70%);background-size:220% 100%;animation:fotoBrilho 1.4s linear infinite;aspect-ratio:16/10}
+/* aviso de carregando, enquanto a foto não chega */
+.sp .foto-peixe:not(.ok)::before{content:"";position:absolute;left:50%;top:42%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid rgba(11,58,83,.18);border-top-color:#146a82;animation:fotoGira .8s linear infinite}
+.sp .foto-peixe:not(.ok)::after{content:"Carregando foto…";position:absolute;left:0;right:0;top:42%;margin-top:22px;text-align:center;font-size:12.5px;font-weight:600;color:#4e6b78;letter-spacing:.2px}
+@keyframes fotoGira{to{transform:rotate(360deg)}}
+@keyframes fotoBrilho{from{background-position:120% 0}to{background-position:-120% 0}}
+@media (prefers-reduced-motion:reduce){.sp .foto-peixe,.sp .foto-peixe:not(.ok)::before{animation:none}}
 .sp .foto-peixe img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
 .sp .foto-peixe.ok img{opacity:1}
 .sp .foto-peixe figcaption{display:none}
-.sp .foto-peixe.ok{aspect-ratio:auto;background:none}
+.sp .foto-peixe.ok{aspect-ratio:auto;background:none;animation:none}
 .sp .foto-peixe.ok img{height:auto;max-height:210px}
 .sp .foto-peixe.ok figcaption{display:block;font-size:10.5px;color:var(--mute);padding:3px 2px 0;line-height:1.3}
 .sp .foto-peixe figcaption a{color:inherit;text-decoration:none}

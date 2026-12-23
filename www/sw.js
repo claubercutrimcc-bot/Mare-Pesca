@@ -1,6 +1,6 @@
 /* Service worker: guarda os arquivos do app para funcionar sem internet.
  * Ao alterar qualquer arquivo, aumente a VERSAO para os aparelhos baixarem a nova versão. */
-const VERSAO = "mare-pesca-v2.5.2";
+const VERSAO = "mare-pesca-v2.5.3";
 const ARQUIVOS = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
   "js/nucleo.js", "js/mare.js", "js/astro.js", "js/clima.js", "js/dicas.js", "js/fotos.js", "js/app.js", "js/meuspontos.js",
