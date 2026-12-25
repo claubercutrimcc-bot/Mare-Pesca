@@ -61,7 +61,7 @@
   }
   function titulo(s) { return candidatos(s).join("|"); }
 
-  const CHAVE = "pesca-fotos-v8";   // v7 desistia cedo da espécie certa   // v5 guardou "sem foto" quando o iNaturalist só pediu calma
+  const CHAVE = "pesca-fotos-v9";   // v8 aceitava foto de bicho morto/esqueleto nos registros
   const cache = P.ler(CHAVE, {}) || {};
   const RUINS = "pesca-fotos-ruins";
   const ruins = new Set(P.ler(RUINS, []) || []);   // endereços de imagem que não baixaram: não usar de novo
@@ -136,42 +136,68 @@
   };
   const livre = f => f && (f.medium_url || f.url) && f.license_code && LIC_OK.test(f.license_code);
 
-  async function iNaturalist(t) {
+  const taxons = {};   // nome → táxon do iNaturalist (para não perguntar duas vezes)
+  async function taxon(t) {
+    if (t in taxons) return taxons[t];
     await vezINat();
     const j = await json(`https://api.inaturalist.org/v1/taxa?q=${encodeURIComponent(t)}&per_page=10&is_active=true`);
-    const tx = ((j && j.results) || []).find(x => x.name && x.name.toLowerCase() === t.toLowerCase());
+    return (taxons[t] = ((j && j.results) || []).find(x => x.name && x.name.toLowerCase() === t.toLowerCase()) || null);
+  }
+  // registro marcado como bicho morto (17→19) ou osso/esqueleto (22→27): não serve de foto
+  const morto = ob => (ob.annotations || []).some(a => (a.controlled_attribute_id === 17 && a.controlled_value_id === 19) || (a.controlled_attribute_id === 22 && a.controlled_value_id === 27));
+
+  // modo "curada": foto principal + galeria (escolhidas pela comunidade)
+  // modo "registros": registros confirmados por especialistas, de preferência com o peixe vivo
+  async function iNaturalist(t, modo = "tudo") {
+    const tx = await taxon(t);
     if (!tx) return null;
     const pagina = "https://www.inaturalist.org/taxa/" + encodeURIComponent(tx.id);
-    // 1) foto principal do táxon
-    if (livre(tx.default_photo)) return fotoINat(tx.default_photo, { pagina });
-    // 2) galeria do táxon (várias fotos escolhidas pela comunidade)
-    await vezINat();
-    const d = await json(`https://api.inaturalist.org/v1/taxa/${encodeURIComponent(tx.id)}`);
-    const galeria = ((d && d.results && d.results[0] && d.results[0].taxon_photos) || []).map(x => x.photo);
-    const g = galeria.find(livre);
-    if (g) return fotoINat(g, { pagina });
-    // 3) registros com identificação confirmada por especialistas ("grau de pesquisa"), só fotos de licença livre
-    await vezINat();
+    if (modo !== "registros") {
+      if (livre(tx.default_photo)) return fotoINat(tx.default_photo, { pagina });
+      await vezINat();
+      const d = await json(`https://api.inaturalist.org/v1/taxa/${encodeURIComponent(tx.id)}`);
+      const galeria = ((d && d.results && d.results[0] && d.results[0].taxon_photos) || []).map(x => x.photo);
+      const g = galeria.find(livre);
+      if (g) return fotoINat(g, { pagina });
+      if (modo === "curada") return null;
+    }
     const lic = ACEITA_NC ? "cc0,cc-by,cc-by-sa,cc-by-nc,cc-by-nc-sa" : "cc0,cc-by,cc-by-sa";
-    const o = await json(`https://api.inaturalist.org/v1/observations?taxon_id=${encodeURIComponent(tx.id)}&quality_grade=research&photo_license=${lic}&photos=true&order_by=votes&per_page=10`);
-    for (const ob of (o && o.results) || []) {
-      const f = (ob.photos || []).find(livre);
-      if (f) return fotoINat(f, { pagina: "https://www.inaturalist.org/observations/" + encodeURIComponent(ob.id) });
+    const base = `https://api.inaturalist.org/v1/observations?taxon_id=${encodeURIComponent(tx.id)}&quality_grade=research&photo_license=${lic}&photos=true&order_by=votes&per_page=15`;
+    for (const filtro of ["&term_id=17&term_value_id=18", ""]) {     // 1º só os marcados como vivos; depois os demais
+      await vezINat();
+      const o = await json(base + filtro);
+      for (const ob of (o && o.results) || []) {
+        if (morto(ob)) continue;
+        const f = (ob.photos || []).find(livre);
+        if (f && !ruins.has(fotoINat(f, {}).src)) return fotoINat(f, { pagina: "https://www.inaturalist.org/observations/" + encodeURIComponent(ob.id) });
+      }
     }
     return null;
   }
 
   async function buscar(chave) {
     const nomes = chave.split("|");
+    const lista = Object.values(MAPA).find(v => v.split("|")[0] === nomes[0]);
+    const certas = lista ? lista.split("|") : [nomes[0]];          // espécies que valem como "a certa"
     let falhou = false;
-    // cada nome, na ordem (espécie certa → outras espécies do card → gênero → família),
-    // passa pelas duas fontes antes de ir para o próximo
-    for (const n of nomes) {
-      for (const fonte of [iNaturalist, buscarWikimedia]) {
-        try { const r = await fonte(n); if (r && !ruins.has(r.src)) return Object.assign(r, { usado: n }); } catch (e) { falhou = true; }
-      }
-      // erro temporário na espécie certa: não troca por outro peixe agora, tenta de novo depois
-      if (falhou && n === nomes[0]) throw new Error("rede");
+    const tenta = async (fonte, n) => {
+      try { const r = await fonte(n); if (r && !ruins.has(r.src)) return Object.assign(r, { usado: n }); } catch (e) { falhou = true; }
+      return null;
+    };
+    let r;
+    // 1) fotos escolhidas pela comunidade, de todas as espécies certas
+    for (const n of certas) if ((r = await tenta(x => iNaturalist(x, "curada"), n))) return r;
+    // 2) registros confirmados e Wikimedia, das espécies certas
+    for (const n of certas) {
+      if ((r = await tenta(x => iNaturalist(x, "registros"), n))) return r;
+      if ((r = await tenta(buscarWikimedia, n))) return r;
+    }
+    // erro temporário nas espécies certas: não troca por outro peixe agora, tenta de novo depois
+    if (falhou) throw new Error("rede");
+    // 3) gênero e família
+    for (const n of nomes.filter(x => !certas.includes(x))) {
+      if ((r = await tenta(x => iNaturalist(x, "tudo"), n))) return r;
+      if ((r = await tenta(buscarWikimedia, n))) return r;
     }
     if (falhou) throw new Error("rede");
     return null;
